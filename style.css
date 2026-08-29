@@ -1,0 +1,1002 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #111;
+    color: #fff;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    position: relative;
+
+    /*
+        The hero is intentionally very tall.
+
+        The actual viewport remains fixed because
+        .hero-sticky is sticky.
+
+        Scrolling through this 500vh section
+        controls the image sequence.
+    */
+    height: 500vh;
+
+    background: #111;
+}
+
+
+/* =========================================================
+   STICKY VIEWPORT
+========================================================= */
+
+.hero-sticky {
+    position: sticky;
+
+    top: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    /*
+        Creates a clean stacking context.
+    */
+    isolation: isolate;
+}
+
+
+/* =========================================================
+   IMAGE SEQUENCE
+========================================================= */
+
+.sequence-container {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    /*
+        IMPORTANT:
+        This is the BACKGROUND layer.
+
+        Do NOT use a negative z-index here.
+    */
+    z-index: 0;
+
+    background-image: url("assets/hero.png");
+
+    background-size: cover;
+    background-position: top;
+
+    overflow: hidden;
+}
+
+
+/*
+    Canvas containing the actual image sequence.
+*/
+
+#sequence-canvas {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    will-change: opacity;
+}
+
+/* =========================================================
+   HERO OVERLAY
+========================================================= */
+
+.hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    /*
+        Overlay sits ABOVE the image
+        but BELOW all content.
+    */
+    z-index: 1;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(90deg,
+            rgba(0, 0, 0, 0.58) 0%,
+            rgba(0, 0, 0, 0.22) 45%,
+            rgba(0, 0, 0, 0.18) 100%),
+        linear-gradient(0deg,
+            rgba(0, 0, 0, 0.45) 0%,
+            transparent 35%,
+            rgba(0, 0, 0, 0.15) 100%);
+
+    opacity: 1;
+
+    transition: opacity 0.1s linear;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 28px 4vw;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr auto 1fr;
+
+    align-items: center;
+
+    /*
+        ABOVE overlay.
+    */
+    z-index: 10;
+
+    color: white;
+
+    will-change: opacity, transform;
+}
+
+
+/* =========================================================
+   NAV LEFT
+========================================================= */
+
+.nav-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 28px;
+}
+
+
+/* =========================================================
+   MENU BUTTON
+========================================================= */
+
+.menu-button {
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.1);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 4px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.menu-button span {
+    width: 11px;
+    height: 1px;
+
+    background: white;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.menu-button:hover {
+    background:
+        rgba(255, 255, 255, 0.2);
+
+    border-color:
+        rgba(255, 255, 255, 0.8);
+}
+
+
+/* =========================================================
+   NAV LINKS
+========================================================= */
+
+.nav-links {
+    display: flex;
+
+    gap: 25px;
+}
+
+.nav-links a {
+    color:
+        rgba(255, 255, 255, 0.85);
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+    transition:
+        opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 0.55;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+    text-align: center;
+
+    font-family:
+        "DM Sans", sans-serif;
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.08em;
+
+    white-space: nowrap;
+}
+
+.logo span {
+    display: block;
+
+    font-size: 7px;
+
+    letter-spacing: 0.35em;
+
+    margin-top: 3px;
+
+    opacity: 0.75;
+}
+
+
+/* =========================================================
+   NAV RIGHT
+========================================================= */
+
+.nav-right {
+    display: flex;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* =========================================================
+   ICON BUTTONS
+========================================================= */
+
+.icon-button {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    background:
+        rgba(255, 255, 255, 0.1);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.icon-button:hover {
+    background:
+        rgba(255, 255, 255, 0.2);
+
+    border-color:
+        rgba(255, 255, 255, 0.8);
+}
+
+
+/* =========================================================
+   ENQUIRE BUTTON
+========================================================= */
+
+.enquire-button {
+    margin-left: 8px;
+
+    padding: 10px 18px;
+
+    border-radius: 30px;
+
+    background: #ffffff;
+
+    color: #222;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.enquire-button:hover {
+    transform: translateY(-2px);
+
+    background: #f3f3f3;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.hero-content {
+    position: absolute;
+
+    left: 4vw;
+    right: 4vw;
+
+    bottom: 14vh;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    /*
+        ABOVE overlay.
+    */
+    z-index: 10;
+
+    will-change:
+        opacity,
+        transform;
+}
+
+
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
+.hero-title {
+    max-width: 700px;
+
+    animation:
+        contentReveal 1.2s 0.3s ease both;
+}
+
+
+/* Small title */
+
+.title-small {
+    display: block;
+
+    font-size: 13px;
+
+    letter-spacing: 0.28em;
+
+    margin-bottom: 12px;
+
+    opacity: 0.8;
+}
+
+
+/* Main heading */
+
+.hero-title h1 {
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:
+        clamp(70px, 9vw, 150px);
+
+    font-weight: 400;
+
+    line-height: 0.82;
+
+    letter-spacing: -0.055em;
+}
+
+.hero-title h1 em {
+    display: block;
+
+    font-weight: 400;
+
+    font-style: italic;
+
+    margin-left: 0.6em;
+}
+
+
+/* Description */
+
+.hero-title p {
+    margin-top: 30px;
+
+    max-width: 350px;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color:
+        rgba(255, 255, 255, 0.78);
+}
+
+
+/* =========================================================
+   PROPERTY CARD
+========================================================= */
+
+.property-card {
+    width: 290px;
+
+    padding: 25px;
+
+    background:
+        rgba(20, 20, 20, 0.24);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.2);
+
+    backdrop-filter:
+        blur(14px);
+
+    -webkit-backdrop-filter:
+        blur(14px);
+
+    animation:
+        cardReveal 1.2s 0.6s ease both;
+}
+
+
+/* Property item */
+
+.property-item {
+    margin-bottom: 19px;
+}
+
+
+/* Label */
+
+.property-item span {
+    display: block;
+
+    font-size: 9px;
+
+    letter-spacing: 0.18em;
+
+    color:
+        rgba(255, 255, 255, 0.6);
+
+    margin-bottom: 6px;
+}
+
+
+/* Value */
+
+.property-item strong {
+    font-size: 13px;
+
+    font-weight: 400;
+}
+
+
+/* Card link */
+
+.card-link {
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    padding-top: 16px;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.18);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 11px;
+}
+
+.card-link span {
+    font-size: 18px;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.card-link:hover span {
+    transform:
+        translate(3px, -3px);
+}
+
+
+/* =========================================================
+   HERO BOTTOM
+========================================================= */
+
+.hero-bottom {
+    position: absolute;
+
+    bottom: 30px;
+
+    left: 4vw;
+    right: 4vw;
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    font-size: 10px;
+
+    color:
+        rgba(255, 255, 255, 0.65);
+
+    /*
+        Above overlay.
+    */
+    z-index: 10;
+
+    will-change:
+        opacity,
+        transform;
+}
+
+
+/* =========================================================
+   SCROLL INDICATOR
+========================================================= */
+
+.scroll-indicator {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.scroll-line {
+    width: 45px;
+    height: 1px;
+
+    background:
+        rgba(255, 255, 255, 0.6);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.scroll-line::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 14px;
+    height: 1px;
+
+    background: white;
+
+    animation:
+        scrollMove 2s infinite ease-in-out;
+}
+
+
+/* =========================================================
+   PROJECT NUMBER
+========================================================= */
+
+.project-number {
+    letter-spacing: 0.15em;
+}
+
+
+/* =========================================================
+   NEXT SECTION
+========================================================= */
+
+.next-section {
+    position: relative;
+
+    min-height: 100vh;
+
+    padding: 15vh 8vw;
+
+    background: #f1eee8;
+
+    color: #181818;
+}
+
+
+/* Small heading */
+
+.next-section p {
+    font-size: 11px;
+
+    letter-spacing: 0.2em;
+
+    text-transform: uppercase;
+
+    margin-bottom: 25px;
+}
+
+
+/* Main heading */
+
+.next-section h2 {
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:
+        clamp(50px, 7vw, 110px);
+
+    font-weight: 400;
+
+    line-height: 0.95;
+}
+
+.next-section h2 em {
+    font-style: italic;
+}
+
+
+/* =========================================================
+   INITIAL CONTENT ANIMATIONS
+========================================================= */
+
+@keyframes contentReveal {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes cardReveal {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   SCROLL INDICATOR ANIMATION
+========================================================= */
+
+@keyframes scrollMove {
+
+    0% {
+        transform:
+            translateX(0);
+
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateX(30px);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    /*
+        Still keep the long scroll distance.
+
+        This is IMPORTANT.
+
+        We do NOT change this back to 100vh,
+        otherwise there isn't enough scrolling
+        distance to play the sequence.
+    */
+
+    .hero {
+        height: 500vh;
+
+        min-height: 0;
+    }
+
+
+    /* =========================================
+       NAVBAR
+    ========================================= */
+
+    .navbar {
+        padding: 20px 5vw;
+
+        grid-template-columns:
+            auto 1fr auto;
+    }
+
+
+    .nav-left {
+        gap: 0;
+    }
+
+
+    .nav-links {
+        display: none;
+    }
+
+
+    /* =========================================
+       MOBILE LOGO
+    ========================================= */
+
+    .logo {
+        font-size: 16px;
+    }
+
+
+    .logo span {
+        font-size: 6px;
+    }
+
+
+    /* =========================================
+       MOBILE RIGHT
+    ========================================= */
+
+    .icon-button {
+        display: none;
+    }
+
+
+    .enquire-button {
+        padding:
+            9px 14px;
+
+        font-size: 10px;
+    }
+
+
+    /* =========================================
+       MOBILE HERO CONTENT
+    ========================================= */
+
+    .hero-content {
+        left: 5vw;
+        right: 5vw;
+
+        bottom: 13vh;
+
+        display: block;
+    }
+
+
+    /* =========================================
+       MOBILE TITLE
+    ========================================= */
+
+    .hero-title h1 {
+        font-size:
+            clamp(65px,
+                18vw,
+                105px);
+    }
+
+
+    .hero-title h1 em {
+        margin-left: 0.2em;
+    }
+
+
+    .hero-title p {
+        margin-top: 25px;
+
+        font-size: 13px;
+
+        max-width: 270px;
+    }
+
+
+    /* =========================================
+       MOBILE PROPERTY CARD
+    ========================================= */
+
+    .property-card {
+        margin-top: 30px;
+
+        width:
+            min(100%,
+                320px);
+
+        padding: 18px;
+    }
+
+
+    .property-item {
+        margin-bottom: 12px;
+    }
+
+
+    /* =========================================
+       MOBILE BOTTOM
+    ========================================= */
+
+    .hero-bottom {
+        bottom: 20px;
+
+        left: 5vw;
+        right: 5vw;
+    }
+
+
+    /* =========================================
+       MOBILE IMAGE POSITION
+    ========================================= */
+
+    /*
+        The sequence images are 16:9.
+
+        On a tall mobile screen, cover will
+        crop the sides.
+
+        Center positioning gives the building
+        a sensible default composition.
+    */
+
+    .sequence-container {
+        background-position:
+            center center;
+    }
+
+    #sequence-canvas {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding:
+            18px 4vw;
+    }
+
+
+    .logo {
+        font-size: 14px;
+    }
+
+
+    .enquire-button {
+        padding:
+            8px 12px;
+
+        font-size: 9px;
+    }
+
+
+    .hero-content {
+        bottom: 12vh;
+    }
+
+
+    .hero-title h1 {
+        font-size:
+            clamp(58px,
+                17vw,
+                82px);
+    }
+
+
+    .property-card {
+        width: 100%;
+        max-width: 300px;
+    }
+}
