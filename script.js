@@ -12,6 +12,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const heroBottom = document.querySelector(".hero-bottom");
     const overlay = document.querySelector(".hero-overlay");
 
+    const loader = document.getElementById("loader");
+    const loaderPercentage =
+        document.getElementById("loader-percentage");
+
+    const loaderProgressBar =
+        document.getElementById("loader-progress-bar");
+
+    const loaderEnter =
+        document.getElementById("loader-enter");
+
+    /*
+        Lock scrolling while loader is visible.
+    */
+
+    if (loader) {
+        document.body.style.overflow = "hidden";
+    }
+
     if (!hero || !canvas) return;
 
 
@@ -67,6 +85,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
+    LOADER PROGRESS
+    ===================================================== */
+
+    let loadedFrames = 0;
+
+
+    function updateLoaderProgress() {
+
+        const progress =
+            Math.round(
+                (loadedFrames / FRAME_COUNT) * 100
+            );
+
+
+        if (loaderPercentage) {
+
+            loaderPercentage.textContent =
+                `${progress}%`;
+
+        }
+
+
+        if (loaderProgressBar) {
+
+            loaderProgressBar.style.width =
+                `${progress}%`;
+
+        }
+
+    }
+
+    /* =====================================================
        LOAD FRAME
     ===================================================== */
 
@@ -80,6 +130,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 images[index] = image;
 
+                loadedFrames++;
+
+                updateLoaderProgress();
+
                 resolve(image);
 
             };
@@ -89,6 +143,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 console.warn(
                     `Could not load frame ${index + 1}`
                 );
+
+                loadedFrames++;
+
+                updateLoaderProgress();
 
                 resolve(null);
 
@@ -102,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
-       LOAD IMAGE SEQUENCE
+        LOAD IMAGE SEQUENCE
     ===================================================== */
 
     async function loadSequence() {
@@ -110,6 +168,11 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log(
             `Loading ${FRAME_COUNT} frames...`
         );
+
+
+        loadedFrames = 0;
+
+        updateLoaderProgress();
 
 
         /*
@@ -139,35 +202,49 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
 
+        /*
+            Prepare canvas.
+        */
+
         resizeCanvas();
 
 
         /*
-            Draw the first sequence frame.
-
-            It remains underneath the initial
-            hero.jpg because the canvas is still
-            invisible.
+            Draw first frame.
         */
+
+        sequenceState.frame = 0;
 
         drawFrame(0);
 
 
         /*
-            Refresh ScrollTrigger measurements.
-        */
-
-        ScrollTrigger.refresh();
-
-
-        /*
-            Start the GSAP animation.
+            Prepare ScrollTrigger.
         */
 
         createScrollAnimation();
 
-    }
 
+        /*
+            Make sure progress says 100%.
+        */
+
+        loadedFrames = FRAME_COUNT;
+
+        updateLoaderProgress();
+
+
+        /*
+            Show Enter Experience button.
+        */
+
+        if (loader) {
+
+            loader.classList.add("is-ready");
+
+        }
+
+    }
 
     /* =====================================================
        RESIZE CANVAS
@@ -731,6 +808,64 @@ document.addEventListener("DOMContentLoaded", () => {
     /* =====================================================
        START
     ===================================================== */
+
+    /* =====================================================
+    ENTER EXPERIENCE
+    ===================================================== */
+
+    if (loaderEnter) {
+
+        loaderEnter.addEventListener(
+            "click",
+            () => {
+
+                if (!loader) return;
+
+
+                /*
+                    Prevent multiple clicks.
+                */
+
+                loaderEnter.style.pointerEvents = "none";
+
+                document.body.style.overflow = "";
+
+
+                /*
+                    Hide loader.
+                */
+
+                loader.classList.add(
+                    "is-hidden"
+                );
+
+
+                /*
+                    Make sure the page starts
+                    at the top.
+                */
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "instant"
+                });
+
+
+                /*
+                    Refresh ScrollTrigger after
+                    the loader disappears.
+                */
+
+                setTimeout(() => {
+
+                    ScrollTrigger.refresh();
+
+                }, 850);
+
+            }
+        );
+
+    }
 
     loadSequence();
 
