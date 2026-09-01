@@ -309,6 +309,24 @@ body {
     background: #111;
 }
 
+.hero-video {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    transition: opacity 0.5s ease;
+}
 
 /* =========================================================
    STICKY VIEWPORT
@@ -359,6 +377,67 @@ body {
     overflow: hidden;
 }
 
+/* =========================================================
+   HERO STATIC VIDEO
+========================================================= */
+
+.hero-static-video {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    background: #111;
+
+    transition: opacity 0.6s ease;
+}
+
+
+.hero-static-video video {
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   HERO COMPLETED STATE
+========================================================= */
+
+.hero.hero-completed .sequence-container {
+
+    background-image: url("assets/hero.png");
+}
+
+
+/* .hero.hero-completed #sequence-canvas {
+
+    opacity: 0 !important;
+
+} */
+
+
+.hero.hero-completed .hero-video {
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
 
 /*
     Canvas containing the actual image sequence.
@@ -379,6 +458,8 @@ body {
     pointer-events: none;
 
     will-change: opacity;
+
+    z-index: 1;
 }
 
 /* =========================================================
@@ -394,7 +475,7 @@ body {
         Overlay sits ABOVE the image
         but BELOW all content.
     */
-    z-index: 1;
+    z-index: 2;
 
     pointer-events: none;
 
@@ -946,6 +1027,13 @@ body {
     background: #f1eee8;
 
     color: #181818;
+
+    z-index: 10;
+
+    isolation: isolate;
+
+    box-shadow:
+        0 -20px 40px rgba(0, 0, 0, 0.04);
 }
 
 
@@ -1223,6 +1311,403 @@ body {
         width: 100%;
         height: 100%;
     }
+
+    /* =====================================================
+   AMENITIES — MOBILE
+===================================================== */
+
+    .amenities {
+        height: auto;
+        min-height: 0;
+
+        padding: 0;
+
+        background: #f3f0ea;
+
+        z-index: 2;
+    }
+
+
+    .amenities-sticky {
+        position: relative;
+
+        width: 100%;
+        height: auto;
+
+        min-height: 100svh;
+
+        display: flex;
+        flex-direction: column;
+
+        overflow: hidden;
+    }
+
+
+    /* =========================================================
+   STATIC AMENITIES
+========================================================= */
+
+    .amenities-static {
+
+        display: none;
+
+        width: 100%;
+
+        min-height: 100vh;
+
+        padding: 12vh 8vw;
+
+        background: #f3f0ea;
+
+        color: #213663;
+    }
+
+
+    /* COMPLETED STATE */
+
+    .amenities.amenities-completed .amenities-sticky {
+
+        display: none;
+    }
+
+
+    .amenities.amenities-completed .amenities-static {
+
+        display: block;
+    }
+
+
+    /* =========================================================
+   STATIC HEADING
+========================================================= */
+
+    .amenities-static-heading {
+
+        margin-bottom: 8vh;
+    }
+
+
+    .amenities-static-heading span {
+
+        display: block;
+
+        margin-bottom: 1.5rem;
+
+        font-size: 0.65rem;
+
+        font-weight: 600;
+
+        letter-spacing: 0.22em;
+
+        text-transform: uppercase;
+
+        opacity: 0.55;
+    }
+
+
+    .amenities-static-heading h2 {
+
+        margin: 0 0 1rem;
+
+        font-family: "Playfair Display", serif;
+
+        font-size: clamp(3rem, 6vw, 6rem);
+
+        font-weight: 400;
+
+        line-height: 0.95;
+    }
+
+
+    .amenities-static-heading p {
+
+        max-width: 320px;
+
+        font-size: 0.9rem;
+
+        line-height: 1.7;
+
+        opacity: 0.65;
+    }
+
+
+    /* =========================================================
+   STATIC GRID
+========================================================= */
+
+    .amenities-static-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 0;
+
+        border-top:
+            1px solid rgba(33, 54, 99, 0.16);
+    }
+
+
+    .amenity-static-card {
+
+        min-height: 220px;
+
+        padding: 2rem;
+
+        border-right:
+            1px solid rgba(33, 54, 99, 0.16);
+
+        border-bottom:
+            1px solid rgba(33, 54, 99, 0.16);
+    }
+
+
+    .amenity-static-card:nth-child(3n) {
+
+        border-right: none;
+    }
+
+
+    .amenity-static-card>span {
+
+        display: block;
+
+        margin-bottom: 3rem;
+
+        font-size: 0.65rem;
+
+        letter-spacing: 0.12em;
+
+        opacity: 0.5;
+    }
+
+
+    .amenity-static-card h3 {
+
+        margin: 0;
+
+        font-family: "Playfair Display", serif;
+
+        font-size: 1.5rem;
+
+        font-weight: 400;
+    }
+
+
+    .amenity-static-card p {
+
+        max-width: 260px;
+
+        margin-top: 0.5rem;
+
+        font-size: 0.7rem;
+
+        line-height: 1.5;
+
+        opacity: 0.55;
+    }
+
+
+    /* =====================================================
+   IMAGE
+===================================================== */
+
+    .amenities-visual {
+        position: relative;
+
+        width: 100%;
+
+        height: 58svh;
+        min-height: 420px;
+
+        flex-shrink: 0;
+
+        overflow: hidden;
+    }
+
+
+    .amenity-image {
+        position: absolute;
+
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+
+        opacity: 0;
+
+        transform: scale(1.04);
+
+        pointer-events: none;
+    }
+
+
+    /* =====================================================
+   CONTENT
+===================================================== */
+
+    .amenities-content {
+        position: relative;
+
+        width: 100%;
+
+        min-height: 42svh;
+
+        box-sizing: border-box;
+
+        padding: 5vh 7vw 4vh;
+
+        display: flex;
+
+        flex-direction: column;
+
+        overflow: hidden;
+    }
+
+
+    /* Heading */
+
+    .amenities-heading {
+        flex-shrink: 0;
+
+        margin: 0 0 3vh;
+    }
+
+
+    .amenities-heading .eyebrow {
+        font-size: 9px;
+
+        letter-spacing: 0.18em;
+    }
+
+
+    .amenities-heading h2 {
+        margin: 0.5rem 0 0;
+
+        font-size: clamp(2.2rem,
+                10vw,
+                3.5rem);
+
+        line-height: 0.95;
+    }
+
+
+    /* =====================================================
+   AMENITY DETAILS
+===================================================== */
+
+    .amenities-details {
+        position: relative;
+
+        width: 100%;
+
+        margin: auto 0 0;
+
+        flex-shrink: 0;
+    }
+
+
+    .amenity-item {
+        display: none;
+
+        border-top: 1px solid rgba(33, 54, 99, 0.16);
+
+        padding: 1rem 0 0;
+    }
+
+
+    .amenity-item.active {
+        display: flex;
+
+        opacity: 1;
+
+        transform: none;
+    }
+
+
+    .amenity-number {
+        width: 2rem;
+
+        flex-shrink: 0;
+
+        font-size: 9px;
+
+        letter-spacing: 0.12em;
+
+        opacity: 0.5;
+    }
+
+
+    .amenity-info h3 {
+        margin: 0;
+
+        font-size: 1.35rem;
+
+        line-height: 1.1;
+    }
+
+
+    .amenity-info p {
+        margin: 0.5rem 0 0;
+
+        max-width: 300px;
+
+        font-size: 0.72rem;
+
+        line-height: 1.5;
+
+        opacity: 0.55;
+    }
+
+
+    /* =====================================================
+   PROGRESS
+===================================================== */
+
+    .amenities-progress {
+        flex-shrink: 0;
+
+        margin-top: 2.5vh;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 0.8rem;
+    }
+
+
+    .amenities-progress-bar {
+        flex: 1;
+
+        height: 1px;
+
+        position: relative;
+
+        background:
+            rgba(33, 54, 99, 0.16);
+    }
+
+
+    .amenities-progress-fill {
+        height: 100%;
+
+        width: 16.666%;
+
+        background: #213663;
+    }
+
+
+    .amenities-progress-count {
+        flex-shrink: 0;
+
+        font-size: 9px;
+
+        letter-spacing: 0.1em;
+    }
 }
 
 
@@ -1268,4 +1753,754 @@ body {
         width: 100%;
         max-width: 300px;
     }
+}
+
+/* =====================================================
+   AMENITIES
+===================================================== */
+
+.amenities {
+    position: relative;
+
+    /* Scroll distance for the amenity animation */
+    height: 500vh;
+
+    margin: 0;
+    padding: 0;
+
+    background: #f3f0ea;
+    color: #213663;
+
+    z-index: 2;
+}
+
+
+.amenities-sticky {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    display: grid;
+
+    grid-template-columns: 55% 45%;
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+
+
+/* =====================================================
+   COMPLETED STATE
+===================================================== */
+
+.amenities.amenities-completed .amenities-sticky {
+    display: none;
+}
+
+.amenities.amenities-completed .amenities-static {
+    display: block;
+}
+
+
+
+
+
+    .amenities-static {
+
+        display: none;
+
+        width: 100%;
+
+        min-height: 100vh;
+
+        padding: 12vh 8vw;
+
+        background: #f3f0ea;
+
+        color: #213663;
+    }
+
+
+
+    /* =========================================================
+   STATIC HEADING
+========================================================= */
+
+    .amenities-static-heading {
+
+        margin-bottom: 8vh;
+    }
+
+
+    .amenities-static-heading span {
+
+        display: block;
+
+        margin-bottom: 1.5rem;
+
+        font-size: 0.65rem;
+
+        font-weight: 600;
+
+        letter-spacing: 0.22em;
+
+        text-transform: uppercase;
+
+        opacity: 0.55;
+    }
+
+
+    .amenities-static-heading h2 {
+
+        margin: 0 0 1rem;
+
+        font-family: "Playfair Display", serif;
+
+        font-size: clamp(3rem, 6vw, 6rem);
+
+        font-weight: 400;
+
+        line-height: 0.95;
+    }
+
+
+    .amenities-static-heading p {
+
+        max-width: 320px;
+
+        font-size: 0.9rem;
+
+        line-height: 1.7;
+
+        opacity: 0.65;
+    }
+
+
+    /* =========================================================
+   STATIC GRID
+========================================================= */
+
+    .amenities-static-grid {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 0;
+
+        border-top:
+            1px solid rgba(33, 54, 99, 0.16);
+    }
+
+
+    .amenity-static-card {
+
+        min-height: 220px;
+
+        padding: 2rem;
+
+        border-right:
+            1px solid rgba(33, 54, 99, 0.16);
+
+        border-bottom:
+            1px solid rgba(33, 54, 99, 0.16);
+    }
+
+
+    .amenity-static-card:nth-child(3n) {
+
+        border-right: none;
+    }
+
+
+    .amenity-static-card>span {
+
+        display: block;
+
+        margin-bottom: 3rem;
+
+        font-size: 0.65rem;
+
+        letter-spacing: 0.12em;
+
+        opacity: 0.5;
+    }
+
+
+    .amenity-static-card h3 {
+
+        margin: 0;
+
+        font-family: "Playfair Display", serif;
+
+        font-size: 1.5rem;
+
+        font-weight: 400;
+    }
+
+
+    .amenity-static-card p {
+
+        max-width: 260px;
+
+        margin-top: 0.5rem;
+
+        font-size: 0.7rem;
+
+        line-height: 1.5;
+
+        opacity: 0.55;
+    }
+
+
+/* =====================================================
+   IMAGE / VISUAL
+===================================================== */
+
+.amenities-visual {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: #d9d5cd;
+}
+
+
+.amenity-image {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: 0;
+
+    transform: scale(1.05);
+
+    pointer-events: none;
+}
+
+
+.amenity-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* subtle image overlay */
+
+.amenities-visual::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(90deg,
+            rgba(0, 0, 0, 0.08),
+            transparent 40%,
+            rgba(0, 0, 0, 0.12));
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   CONTENT SIDE
+===================================================== */
+
+.amenities-content {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    box-sizing: border-box;
+
+    padding: 7vh 5vw 5vh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   SECTION HEADING
+===================================================== */
+
+.amenities-heading {
+    flex-shrink: 0;
+
+    margin: 0;
+}
+
+
+.amenities-heading>span {
+    display: block;
+
+    margin-bottom: 1.5rem;
+
+    font-size: 0.65rem;
+    font-weight: 600;
+
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+
+    opacity: 0.55;
+}
+
+
+.amenities-heading h2 {
+    margin: 0 0 1rem;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(3rem, 5vw, 5.5rem);
+
+    font-weight: 400;
+
+    line-height: 0.95;
+
+    letter-spacing: -0.04em;
+}
+
+
+.amenities-heading p {
+    max-width: 320px;
+
+    margin: 0;
+
+    font-size: 0.9rem;
+
+    line-height: 1.7;
+
+    opacity: 0.65;
+}
+
+
+/* =====================================================
+   AMENITY DETAILS
+===================================================== */
+
+.amenities-details {
+    position: relative;
+
+    width: 100%;
+
+    margin-top: auto;
+
+    margin-bottom: 2vh;
+
+    flex-shrink: 1;
+}
+
+
+.amenity-item {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 1.2rem;
+
+    padding: 0.75rem 0;
+
+    border-top: 1px solid rgba(33, 54, 99, 0.16);
+
+    opacity: 0.32;
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+
+.amenity-item:last-child {
+    border-bottom: 1px solid rgba(33, 54, 99, 0.16);
+}
+
+
+.amenity-item.active {
+    opacity: 1;
+
+    transform: translateX(8px);
+}
+
+
+/* number */
+
+.amenity-number {
+    flex-shrink: 0;
+
+    width: 2rem;
+
+    font-size: 0.65rem;
+
+    letter-spacing: 0.12em;
+
+    opacity: 0.55;
+}
+
+
+/* text */
+
+.amenity-info {
+    min-width: 0;
+}
+
+.amenity-info h3 {
+    margin: 0;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(1.15rem,
+            1.6vw,
+            1.6rem);
+
+    font-weight: 400;
+}
+
+
+.amenity-info p {
+    margin: 0.25rem 0 0;
+
+    max-width: 280px;
+
+    font-size: 0.68rem;
+
+    line-height: 1.45;
+
+    opacity: 0.55;
+}
+
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
+.amenities-progress {
+    flex-shrink: 0;
+
+    margin-top: 1vh;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 1rem;
+}
+
+.amenities-progress-bar {
+    position: relative;
+
+    flex: 1;
+
+    height: 1px;
+
+    background: rgba(33, 54, 99, 0.18);
+}
+
+
+.amenities-progress-line {
+    position: relative;
+
+    display: block;
+
+    width: 120px;
+    height: 1px;
+
+    background: rgba(33, 54, 99, 0.18);
+}
+
+
+.amenities-progress-fill {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 16.666%;
+
+    height: 100%;
+
+    background: #213663;
+}
+
+
+.amenities-progress-count {
+    font-size: 0.65rem;
+
+    letter-spacing: 0.12em;
+
+    white-space: nowrap;
+
+    opacity: 0.6;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .amenities {
+        height: 500vh;
+    }
+
+
+    .amenities-sticky {
+        grid-template-columns: 50% 50%;
+    }
+
+
+    .amenities-content {
+        padding:
+            7vh 5vw 6vh 5vw;
+    }
+
+
+    .amenities-heading {
+        margin-bottom: 5vh;
+    }
+
+
+    .amenities-heading h2 {
+        font-size: clamp(2.8rem, 6vw, 4rem);
+    }
+
+
+    .amenity-item {
+        gap: 1rem;
+
+        padding: 1rem 0;
+    }
+
+
+    .amenity-info p {
+        font-size: 0.7rem;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .amenities {
+        height: 390vh;
+
+        padding: 0;
+
+        background: #f3f0ea;
+
+        z-index: 2;
+    }
+
+
+    .amenities-sticky {
+        position: sticky;
+
+        top: 0;
+
+        width: 100%;
+
+        height: 100svh;
+
+        display: flex;
+
+        flex-direction: column;
+
+        overflow: hidden;
+    }
+
+    .amenities-static {
+
+        min-height: 100svh;
+
+        padding:
+            10vh 7vw;
+    }
+
+
+    .amenities-static-heading {
+
+        margin-bottom: 5vh;
+    }
+
+
+    .amenities-static-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .amenity-static-card {
+
+        min-height: auto;
+
+        padding:
+            1.5rem 0;
+    }
+
+
+    .amenity-static-card:nth-child(3n) {
+
+        border-right:
+            none;
+    }
+
+
+    /* ---------------------------------------------
+       IMAGE
+    --------------------------------------------- */
+
+    .amenities-visual {
+        height: 48vh;
+
+        min-height: 320px;
+
+        flex-shrink: 0;
+    }
+
+
+    /* ---------------------------------------------
+       CONTENT
+    --------------------------------------------- */
+
+    .amenities-content {
+        min-height: 52vh;
+
+        padding:
+            7vh 7vw 8vh;
+
+        justify-content: flex-start;
+    }
+
+
+    .amenities-heading {
+        margin-bottom: 4vh;
+    }
+
+
+    .amenities-heading>span {
+        margin-bottom: 1rem;
+
+        font-size: 0.58rem;
+    }
+
+
+    .amenities-heading h2 {
+        font-size: clamp(2.8rem, 13vw, 4rem);
+
+        margin-bottom: 0.8rem;
+    }
+
+
+    .amenities-heading p {
+        font-size: 0.8rem;
+
+        max-width: 270px;
+    }
+
+
+    /* ---------------------------------------------
+       AMENITY LIST
+    --------------------------------------------- */
+
+    .amenity-details {
+        margin-top: 1rem;
+    }
+
+
+    .amenity-item {
+        gap: 0.8rem;
+
+        padding: 0.85rem 0;
+    }
+
+
+    .amenity-item.active {
+        transform: translateX(4px);
+    }
+
+
+    .amenity-number {
+        flex-basis: 25px;
+
+        font-size: 0.58rem;
+    }
+
+
+    .amenity-info h3 {
+        font-size: 1.15rem;
+    }
+
+
+    .amenity-info p {
+        display: none;
+    }
+
+
+    /* ---------------------------------------------
+       PROGRESS
+    --------------------------------------------- */
+
+    .amenities-progress {
+        margin-top: 3vh;
+    }
+
+
+    .amenities-progress-line {
+        width: 80px;
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL MOBILE
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .amenities-visual {
+        height: 42vh;
+    }
+
+
+    .amenities-content {
+        padding:
+            6vh 6vw 7vh;
+    }
+
+
+    .amenities-heading h2 {
+        font-size: 2.7rem;
+    }
+
+
+    .amenity-item {
+        padding: 0.7rem 0;
+    }
+
 }

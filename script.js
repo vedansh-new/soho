@@ -22,6 +22,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const loaderEnter =
         document.getElementById("loader-enter");
 
+    let heroScrollTrigger = null;
+
+    let heroCompleted = false;
+
+    const heroVideo =
+        document.getElementById("hero-video");
+
     /*
         Lock scrolling while loader is visible.
     */
@@ -437,11 +444,69 @@ document.addEventListener("DOMContentLoaded", () => {
        SCROLL ANIMATION
     ===================================================== */
 
+    function completeHero() {
+
+        if (heroCompleted) {
+            return;
+        }
+
+        heroCompleted = true;
+
+        console.log(
+            "Hero completed — switching to background video."
+        );
+
+        /*
+        =============================================
+        SHOW VIDEO BACKGROUND
+        =============================================
+        */
+
+        hero.classList.add("hero-completed");
+
+        /*
+        =============================================
+        HIDE IMAGE SEQUENCE
+        =============================================
+        */
+
+        gsap.set(canvas, {
+            opacity: 0
+        });
+
+        /*
+        =============================================
+        PLAY VIDEO
+        =============================================
+        */
+
+        if (heroVideo) {
+
+            heroVideo.currentTime = 0;
+
+            heroVideo.muted = true;
+
+            heroVideo.playsInline = true;
+
+            heroVideo.play().catch(error => {
+
+                console.warn(
+                    "Hero video could not autoplay:",
+                    error
+                );
+
+            });
+
+        }
+
+    }
+
     function createScrollAnimation() {
 
-        ScrollTrigger.getAll().forEach(trigger => {
-            trigger.kill();
-        });
+        if (heroCompleted) {
+            return;
+        }
+
 
         /*
         =====================================================
@@ -484,7 +549,7 @@ document.addEventListener("DOMContentLoaded", () => {
         =====================================================
         */
 
-        ScrollTrigger.create({
+        heroScrollTrigger = ScrollTrigger.create({
 
             trigger: hero,
 
@@ -495,6 +560,10 @@ document.addEventListener("DOMContentLoaded", () => {
             scrub: isMobile ? 0.6 : 1.5,
 
             invalidateOnRefresh: true,
+
+            onLeave: () => {
+                completeHero();
+            },
 
             onUpdate: self => {
 
@@ -646,8 +715,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
-            }
+                if (progress >= 0.9999) {
 
+                    sequenceState.frame =
+                        FRAME_COUNT - 1;
+
+                    drawFrame(
+                        FRAME_COUNT - 1
+                    );
+
+                }
+
+            }
         });
 
 
@@ -870,3 +949,430 @@ document.addEventListener("DOMContentLoaded", () => {
     loadSequence();
 
 });
+
+
+/* =====================================================
+   AMENITIES — GSAP SCROLLTRIGGER
+===================================================== */
+/* =====================================================
+   AMENITIES — GSAP SCROLLTRIGGER
+===================================================== */
+
+const amenitiesSection =
+    document.querySelector(".amenities");
+
+const amenitiesSticky =
+    document.querySelector(".amenities-sticky");
+
+const amenityImages =
+    document.querySelectorAll(".amenity-image");
+
+const amenityItems =
+    document.querySelectorAll(".amenity-item");
+
+const progressFill =
+    document.querySelector(".amenities-progress-fill");
+
+const progressCount =
+    document.querySelector(".amenities-progress-count");
+
+
+let amenitiesScrollTrigger = null;
+let amenitiesCurrentIndex = 0;
+
+
+if (
+    amenitiesSection &&
+    amenitiesSticky &&
+    amenityImages.length &&
+    amenityItems.length
+) {
+
+    const totalAmenities =
+        amenityItems.length;
+
+
+    /* =================================================
+       INITIAL STATE
+    ================================================= */
+
+    gsap.set(amenityImages, {
+        opacity: 0,
+        scale: 1.05
+    });
+
+
+    gsap.set(amenityImages[0], {
+        opacity: 1,
+        scale: 1
+    });
+
+
+    amenityItems.forEach((item, index) => {
+
+        item.classList.toggle(
+            "active",
+            index === 0
+        );
+
+    });
+
+
+    /* =================================================
+       CHANGE AMENITY
+    ================================================= */
+
+    function showAmenity(index) {
+
+        index = Math.max(
+            0,
+            Math.min(
+                index,
+                totalAmenities - 1
+            )
+        );
+
+
+        if (index === amenitiesCurrentIndex) {
+            return;
+        }
+
+
+        const previousIndex =
+            amenitiesCurrentIndex;
+
+
+        amenitiesCurrentIndex =
+            index;
+
+
+        /* ---------------------------------------------
+           IMAGE OUT
+        --------------------------------------------- */
+
+        gsap.to(
+            amenityImages[previousIndex],
+            {
+                opacity: 0,
+                scale: 1.05,
+                duration: 0.45,
+                ease: "power2.out",
+                overwrite: true
+            }
+        );
+
+
+        /* ---------------------------------------------
+           IMAGE IN
+        --------------------------------------------- */
+
+        gsap.fromTo(
+            amenityImages[index],
+            {
+                opacity: 0,
+                scale: 1.05
+            },
+            {
+                opacity: 1,
+                scale: 1,
+                duration: 0.7,
+                ease: "power2.out",
+                overwrite: true
+            }
+        );
+
+
+        /* ---------------------------------------------
+           ACTIVE TEXT
+        --------------------------------------------- */
+
+        amenityItems.forEach(
+            (item, itemIndex) => {
+
+                item.classList.toggle(
+                    "active",
+                    itemIndex === index
+                );
+
+            }
+        );
+
+
+        /* ---------------------------------------------
+           COUNTER
+        --------------------------------------------- */
+
+        if (progressCount) {
+
+            progressCount.textContent =
+                `${String(index + 1).padStart(2, "0")} / ${String(totalAmenities).padStart(2, "0")}`;
+
+        }
+
+
+        /* ---------------------------------------------
+           PROGRESS BAR
+        --------------------------------------------- */
+
+        if (progressFill) {
+
+            gsap.to(
+                progressFill,
+                {
+                    width:
+                        `${((index + 1) / totalAmenities) * 100}%`,
+                    duration: 0.4,
+                    ease: "power2.out",
+                    overwrite: true
+                }
+            );
+
+        }
+
+    }
+
+
+    /* =================================================
+       CREATE DESKTOP EXPERIENCE
+    ================================================= */
+
+
+
+    function createAmenitiesScroll() {
+
+        /*
+            Destroy ONLY the Amenities trigger.
+        */
+
+        if (amenitiesScrollTrigger) {
+
+            amenitiesScrollTrigger.kill();
+
+            amenitiesScrollTrigger = null;
+
+        }
+
+
+        /*
+            Reset state.
+        */
+
+        amenitiesCurrentIndex = 0;
+
+
+        gsap.set(amenityImages, {
+            opacity: 0,
+            scale: 1.05
+        });
+
+
+        gsap.set(amenityImages[0], {
+            opacity: 1,
+            scale: 1
+        });
+
+
+        amenityItems.forEach(
+            (item, index) => {
+
+                item.classList.toggle(
+                    "active",
+                    index === 0
+                );
+
+            }
+        );
+
+
+        if (progressCount) {
+
+            progressCount.textContent =
+                `01 / ${String(totalAmenities).padStart(2, "0")}`;
+
+        }
+
+
+        if (progressFill) {
+
+            gsap.set(
+                progressFill,
+                {
+                    width:
+                        `${100 / totalAmenities}%`
+                }
+            );
+
+        }
+
+
+        /*
+        =================================================
+            DESKTOP
+        =================================================
+        */
+
+        if (window.innerWidth > 700) {
+
+            amenitiesScrollTrigger =
+                ScrollTrigger.create({
+
+                    trigger: amenitiesSection,
+
+                    start: "top top",
+
+                    end: () =>
+                        `+=${window.innerHeight * 4}`,
+
+                    pin: amenitiesSticky,
+
+                    scrub: 1.2,
+
+                    anticipatePin: 1,
+
+                    invalidateOnRefresh: true,
+
+                    onUpdate: self => {
+
+                        const progress =
+                            self.progress;
+
+                        const index =
+                            Math.min(
+                                Math.floor(
+                                    progress *
+                                    (totalAmenities - 0.001)
+                                ),
+                                totalAmenities - 1
+                            );
+
+                        showAmenity(index);
+
+                    }
+
+                });
+
+        }
+
+    }
+
+
+    /* =================================================
+       MOBILE
+    ================================================= */
+
+    function createAmenitiesMobile() {
+
+
+
+        if (window.innerWidth > 768) {
+            return;
+        }
+
+
+        amenitiesScrollTrigger =
+            ScrollTrigger.create({
+
+                trigger: amenitiesSection,
+
+                start: "top top",
+
+                end: "bottom bottom",
+
+                scrub: 1,
+
+                invalidateOnRefresh: true,
+
+                onLeave: () => {
+                    completeAmenities();
+                },
+
+                onUpdate: self => {
+
+                    const progress =
+                        self.progress;
+
+
+                    const index =
+                        Math.min(
+                            Math.floor(
+                                progress *
+                                totalAmenities
+                            ),
+                            totalAmenities - 1
+                        );
+
+
+                    showAmenity(index);
+
+                }
+
+            });
+
+    }
+
+    /* =================================================
+       INITIALIZE
+    ================================================= */
+
+    createAmenitiesScroll();
+
+    createAmenitiesMobile();
+
+
+    /* =================================================
+       RESPONSIVE REFRESH
+    ================================================= */
+
+    let amenitiesResizeTimer;
+
+
+    window.addEventListener(
+        "resize",
+        () => {
+
+            clearTimeout(
+                amenitiesResizeTimer
+            );
+
+
+            amenitiesResizeTimer =
+                setTimeout(() => {
+
+                    /*
+                        Kill only our mobile triggers.
+                        Rebuild everything cleanly.
+                    */
+
+                    ScrollTrigger.getAll()
+                        .forEach(trigger => {
+
+                            if (
+                                trigger.trigger &&
+                                (
+                                    trigger.trigger
+                                        .classList
+                                        .contains(
+                                            "amenity-item"
+                                        )
+                                )
+                            ) {
+
+                                trigger.kill();
+
+                            }
+
+                        });
+
+
+                    createAmenitiesScroll();
+
+                    createAmenitiesMobile();
+
+                    ScrollTrigger.refresh();
+
+                }, 200);
+
+        }
+    );
+
+}
